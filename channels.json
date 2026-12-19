@@ -1,5 +1,5 @@
 {
- "version": 20261222,
+ "version": 20261223,
  "updated": "2026-12-19",
  "epg_urls": [
   "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/e.xml.gz"
@@ -1036,7 +1036,7 @@
    "group": "四川地区",
    "epg": "广汉综合",
    "urls": [
-    "http://live.sctvcloud.com/live/guanghan/playlist.m3u8"
+    "http://dcpull.ghrmt.cn/live/5c2bdb1a018f100098165ffc00000000/playlist.m3u8"
    ]
   },
   {
