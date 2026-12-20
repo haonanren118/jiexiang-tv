@@ -1,6 +1,6 @@
 {
- "version": 20261223,
- "updated": "2026-12-19",
+ "version": 20261224,
+ "updated": "2026-12-20",
  "epg_urls": [
   "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/e.xml.gz"
  ],
@@ -1037,6 +1037,38 @@
    "epg": "广汉综合",
    "urls": [
     "http://dcpull.ghrmt.cn/live/5c2bdb1a018f100098165ffc00000000/playlist.m3u8"
+   ]
+  },
+  {
+   "name": "广元综合",
+   "group": "四川地区",
+   "epg": "广元综合",
+   "urls": [
+    "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel100999/playlist.m3u8"
+   ]
+  },
+  {
+   "name": "广元公共",
+   "group": "四川地区",
+   "epg": "广元公共",
+   "urls": [
+    "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel101257/playlist.m3u8"
+   ]
+  },
+  {
+   "name": "剑阁综合",
+   "group": "四川地区",
+   "epg": "剑阁综合",
+   "urls": [
+    "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel105549/playlist.m3u8"
+   ]
+  },
+  {
+   "name": "朝天综合",
+   "group": "四川地区",
+   "epg": "朝天综合",
+   "urls": [
+    "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel104601/playlist.m3u8"
    ]
   },
   {
