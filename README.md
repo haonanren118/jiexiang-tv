@@ -6,10 +6,17 @@
 
 | 版本 | 说明 | 下载 |
 | --- | --- | --- |
-| v0.1.9-voice | 在原版 v0.1.9 基础上对接夏杰语音 TV 版，支持遥控器语音换台 | [Releases 下载](https://github.com/haonanren118/jiexiang-tv/releases/latest) / [仓库直链](apk/jiexiang-tv-voice-v0.1.9.apk) |
+| **v1.0.1（最新）** | 语音版，新增切到后台自动停播、返回自动恢复，修复切到影视仓等应用后直播仍在后台出声的问题 | [Releases 下载](https://github.com/haonanren118/jiexiang-tv/releases/tag/v1.0.1) / [仓库直链](apk/jiexiang-tv-voice-v1.0.1.apk) |
+| v0.1.9-voice | 语音版首个版本，在原版 v0.1.9 基础上对接夏杰语音 TV 版 | [Releases 下载](https://github.com/haonanren118/jiexiang-tv/releases/tag/v0.1.9-voice) / [仓库直链](apk/jiexiang-tv-voice-v0.1.9.apk) |
 
-- 包名：`com.jiexiang.tv`，版本 v0.1.9（versionCode 19），最低 Android 5.0
-- APK 大小 64553 字节，SHA-256：`4501a8743ebcd4d617c15f1732b6bb69f10e01b9cb7ad008df29733e3286f56d`
+- 包名：`com.jiexiang.tv`，版本 v1.0.1（versionCode 20），最低 Android 5.0
+- APK 大小 70169 字节，SHA-256：`5e85d50854f2b064cc6b2a8db8eeb58dd71220b46d93e9492350664de9d1ceac`
+
+## v1.0.1 更新
+
+- 切到后台（按主页键、打开影视仓或其他应用）时自动释放播放器，不再在后台继续出声；回到杰翔电视时自动恢复播放当前频道。
+- 后台期间延迟触发的重试不会起播；切回时语音指令（如「湖南卫视」「下一台」）仍正常换台。
+- 签名与 v0.1.9-voice 相同，已装 v0.1.9-voice 的盒子可以直接覆盖安装（无需卸载、设置保留）；原版（签名不同）仍需先卸载。
 
 ## 语音版能做什么
 
@@ -28,7 +35,7 @@
    - 开启「无障碍服务」；
    - 把夏杰语音设为系统默认输入法；
    - 进入 夏杰语音 → **个性设置** → 自定义语音按键 → 按一下遥控器上的语音键完成绑定。
-3. **卸载盒子里原来的杰翔电视**。语音版使用独立签名，与原版签名不一致，直接覆盖会提示安装失败；卸载会清除原版里保存的设置。
+3. **卸载盒子里原来的杰翔电视原版**。语音版使用独立签名，与原版签名不一致，直接覆盖会提示安装失败；卸载会清除原版里保存的设置。已装 v0.1.9-voice 的可直接覆盖安装 v1.0.1（签名相同）。
 4. 安装本语音版 APK，并**打开一次**（启动时会自动向夏杰语音注册为电视直播应用）。
 5. 回到夏杰语音 → **个性设置** → 「电视直播」下拉，选择 **杰翔电视**，之后即可语音换台。
 
@@ -47,6 +54,7 @@
 - `VoiceBridge`：向夏杰语音注册，发送 `com.peasun.aispeech.action.app.register`（`package_name=com.jiexiang.tv`、`category=4` 语义直播）到 `com.peasun.aispeech`，并声明权限 `com.peasun.aispeech.aiopen.control`。
 - `VoiceOpenService` / `VoiceOpenReceiver`：接收 `com.peasun.aispeech.action.live` 指令（`common`、`keyword`），也监听 `...app.register.require` 广播重新注册。
 - `MainActivity`：新增 `handleVoiceIntent` 等，把频道名归一化后（央视/中央→CCTV、一套→1、去掉高清/HD/频道等后缀）在 `channels.json` 中匹配并切台；「下一台/上一台」触发上下换台。
+- `MainActivity` 生命周期补丁（v1.0.1）：`onStop` 释放播放器并记录当前频道，`onStart` / `surfaceCreated` 回到前台时自动恢复播放；后台状态下跳过起播逻辑，阻止延迟重试在后台拉起播放器。
 
 ## 频道源
 
